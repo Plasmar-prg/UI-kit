@@ -1,0 +1,118 @@
+@import '../tokens.css';
+
+.switch {
+  --switch-width: 2.25rem;
+  --switch-height: 1.25rem;
+  --switch-thumb: 1rem;
+  --switch-bg: var(--color-neutral-300);
+  --switch-bg-hover: var(--color-neutral-400);
+  --switch-checked-bg: var(--color-primary-600);
+  --switch-checked-hover-bg: var(--color-primary-700);
+  --switch-thumb-bg: var(--color-white);
+  --switch-color: var(--color-neutral-900);
+  --switch-focus-color: var(--color-primary-500);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
+  color: var(--switch-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch__label {
+  color: var(--switch-color);
+}
+
+.switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch__track {
+  position: relative;
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border-radius: 999px;
+  background: var(--switch-bg);
+  transition: background-color var(--transition-base);
+}
+
+.switch__track::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.125rem;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  border-radius: 50%;
+  background: var(--switch-thumb-bg);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+  transition: transform var(--transition-base);
+}
+
+.switch__input:checked + .switch__track {
+  background: var(--switch-checked-bg);
+}
+
+.switch__input:checked + .switch__track::after {
+  transform: translate(calc(var(--switch-width) - var(--switch-thumb) - 0.25rem), -50%);
+}
+
+.switch:hover .switch__input:not(:disabled):not(:checked) + .switch__track {
+  background: var(--switch-bg-hover);
+}
+
+.switch:hover .switch__input:not(:disabled):checked + .switch__track {
+  background: var(--switch-checked-hover-bg);
+}
+
+.switch__input:focus-visible + .switch__track {
+  outline: var(--focus-outline-width) solid var(--switch-focus-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.switch--small {
+  --switch-width: 1.75rem;
+  --switch-height: 1rem;
+  --switch-thumb: 0.75rem;
+  font-size: var(--font-size-sm);
+}
+
+.switch--medium {
+  --switch-width: 2.25rem;
+  --switch-height: 1.25rem;
+  --switch-thumb: 1rem;
+  font-size: var(--font-size-md);
+}
+
+.switch--large {
+  --switch-width: 2.75rem;
+  --switch-height: 1.5rem;
+  --switch-thumb: 1.25rem;
+  font-size: var(--font-size-lg);
+}
+
+.switch--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+[data-theme='dark'] .switch {
+  --switch-bg: var(--color-neutral-600);
+  --switch-bg-hover: var(--color-neutral-500);
+  --switch-checked-bg: var(--color-primary-500);
+  --switch-checked-hover-bg: var(--color-primary-400);
+  --switch-color: var(--color-neutral-100);
+  --switch-focus-color: var(--color-primary-400);
+}

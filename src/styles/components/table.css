@@ -1,0 +1,100 @@
+@import '../tokens.css';
+
+.table__scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--table-border, var(--color-neutral-200));
+  border-radius: var(--radius-md);
+  background: var(--table-bg, var(--color-white));
+}
+
+.table {
+  --table-bg: var(--color-white);
+  --table-head-bg: var(--color-neutral-50);
+  --table-border: var(--color-neutral-200);
+  --table-color: var(--color-neutral-900);
+  --table-muted: var(--color-neutral-500);
+  --table-row-hover: var(--color-neutral-50);
+  --table-stripe: var(--color-neutral-50);
+
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--table-bg);
+  color: var(--table-color);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+}
+
+.table__th {
+  padding: 0.625rem 0.875rem;
+  background: var(--table-head-bg);
+  color: var(--table-muted);
+  border-bottom: 1px solid var(--table-border);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table__td {
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--table-border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child .table__td {
+  border-bottom: 0;
+}
+
+.table__empty {
+  padding: 1.5rem;
+  color: var(--table-muted);
+  text-align: center;
+  background: var(--table-bg);
+}
+
+.table--small {
+  font-size: var(--font-size-sm);
+}
+
+.table--small .table__th,
+.table--small .table__td {
+  padding: 0.4375rem 0.75rem;
+}
+
+.table--medium {
+  font-size: var(--font-size-md);
+}
+
+.table--large {
+  font-size: var(--font-size-lg);
+}
+
+.table--large .table__th,
+.table--large .table__td {
+  padding: 0.875rem 1rem;
+}
+
+.table--striped .table__row:nth-child(even) .table__td {
+  background: var(--table-stripe);
+}
+
+.table--hoverable .table__row:hover .table__td {
+  background: var(--table-row-hover);
+}
+
+[data-theme='dark'] .table {
+  --table-bg: var(--color-neutral-900);
+  --table-head-bg: var(--color-neutral-800);
+  --table-border: var(--color-neutral-800);
+  --table-color: var(--color-neutral-100);
+  --table-muted: var(--color-neutral-400);
+  --table-row-hover: var(--color-neutral-800);
+  --table-stripe: var(--color-neutral-800);
+}
+
+[data-theme='dark'] .table__scroll {
+  --table-bg: var(--color-neutral-900);
+  --table-border: var(--color-neutral-800);
+}

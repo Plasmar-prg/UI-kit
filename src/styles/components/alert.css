@@ -1,0 +1,155 @@
+@import '../tokens.css';
+
+.alert {
+  --alert-bg: var(--color-neutral-50);
+  --alert-border: var(--color-neutral-200);
+  --alert-color: var(--color-neutral-900);
+  --alert-icon-bg: var(--color-neutral-100);
+  --alert-icon-color: var(--color-neutral-700);
+  --alert-close-color: var(--color-neutral-500);
+  --alert-close-hover-bg: var(--color-neutral-200);
+  --alert-close-focus: var(--color-primary-500);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-base);
+  color: var(--alert-color);
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  border-radius: var(--radius-md);
+}
+
+.alert__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--alert-icon-bg);
+  color: var(--alert-icon-color);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.alert__content {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-md);
+}
+
+.alert__title {
+  font-weight: var(--font-weight-semibold);
+}
+
+.alert__title + .alert__message {
+  margin-top: 0.25rem;
+}
+
+.alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--alert-close-color);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.alert__close:hover {
+  background: var(--alert-close-hover-bg);
+  color: var(--alert-color);
+}
+
+.alert__close:focus-visible {
+  outline: var(--focus-outline-width) solid var(--alert-close-focus);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.alert--success {
+  --alert-bg: var(--color-primary-50);
+  --alert-border: var(--color-primary-200);
+  --alert-icon-bg: var(--color-primary-100);
+  --alert-icon-color: var(--color-primary-700);
+  --alert-close-color: var(--color-primary-700);
+  --alert-close-hover-bg: var(--color-primary-200);
+}
+
+.alert--warning {
+  --alert-bg: var(--color-warning-50);
+  --alert-border: var(--color-warning-200);
+  --alert-icon-bg: var(--color-warning-100);
+  --alert-icon-color: var(--color-warning-800);
+  --alert-close-color: var(--color-warning-800);
+  --alert-close-hover-bg: var(--color-warning-200);
+  --alert-close-focus: var(--color-warning-600);
+}
+
+.alert--danger {
+  --alert-bg: var(--color-danger-50);
+  --alert-border: var(--color-danger-200);
+  --alert-icon-bg: var(--color-danger-100);
+  --alert-icon-color: var(--color-danger-700);
+  --alert-close-color: var(--color-danger-700);
+  --alert-close-hover-bg: var(--color-danger-200);
+  --alert-close-focus: var(--color-danger-600);
+}
+
+[data-theme='dark'] .alert {
+  --alert-bg: var(--color-neutral-900);
+  --alert-border: var(--color-neutral-700);
+  --alert-color: var(--color-neutral-100);
+  --alert-icon-bg: var(--color-neutral-800);
+  --alert-icon-color: var(--color-neutral-300);
+  --alert-close-color: var(--color-neutral-400);
+  --alert-close-hover-bg: var(--color-neutral-800);
+  --alert-close-focus: var(--color-primary-400);
+}
+
+[data-theme='dark'] .alert--success {
+  --alert-bg: var(--color-primary-900);
+  --alert-border: var(--color-primary-700);
+  --alert-color: var(--color-primary-50);
+  --alert-icon-bg: var(--color-primary-800);
+  --alert-icon-color: var(--color-primary-200);
+  --alert-close-color: var(--color-primary-200);
+  --alert-close-hover-bg: var(--color-primary-800);
+  --alert-close-focus: var(--color-primary-400);
+}
+
+[data-theme='dark'] .alert--warning {
+  --alert-bg: var(--color-warning-900);
+  --alert-border: var(--color-warning-700);
+  --alert-color: var(--color-warning-50);
+  --alert-icon-bg: var(--color-warning-800);
+  --alert-icon-color: var(--color-warning-200);
+  --alert-close-color: var(--color-warning-200);
+  --alert-close-hover-bg: var(--color-warning-800);
+  --alert-close-focus: var(--color-warning-400);
+}
+
+[data-theme='dark'] .alert--danger {
+  --alert-bg: var(--color-danger-900);
+  --alert-border: var(--color-danger-700);
+  --alert-color: var(--color-danger-50);
+  --alert-icon-bg: var(--color-danger-800);
+  --alert-icon-color: var(--color-danger-200);
+  --alert-close-color: var(--color-danger-200);
+  --alert-close-hover-bg: var(--color-danger-800);
+  --alert-close-focus: var(--color-danger-400);
+}

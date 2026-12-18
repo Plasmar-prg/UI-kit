@@ -1,0 +1,73 @@
+@import '../tokens.css';
+
+.card {
+  --card-bg: var(--color-white);
+  --card-border: var(--color-neutral-200);
+  --card-border-hover: var(--color-neutral-300);
+  --card-color: var(--color-neutral-900);
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+
+  font-family: var(--font-family-base);
+  color: var(--card-color);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.card--outline {
+  --card-bg: transparent;
+  --card-border: var(--color-neutral-300);
+  --card-shadow: none;
+}
+
+.card--filled {
+  --card-bg: var(--color-neutral-50);
+  --card-border: transparent;
+  --card-shadow: none;
+}
+
+.card--hoverable {
+  cursor: pointer;
+}
+
+.card--hoverable:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.card--padding-small {
+  padding: 0.75rem 1rem;
+}
+
+.card--padding-medium {
+  padding: 1rem 1.25rem;
+}
+
+.card--padding-large {
+  padding: 1.5rem 1.75rem;
+}
+
+[data-theme='dark'] .card {
+  --card-bg: var(--color-neutral-900);
+  --card-border: var(--color-neutral-800);
+  --card-border-hover: var(--color-neutral-700);
+  --card-color: var(--color-neutral-100);
+}
+
+[data-theme='dark'] .card--outline {
+  --card-bg: transparent;
+  --card-border: var(--color-neutral-700);
+  --card-shadow: none;
+}
+
+[data-theme='dark'] .card--filled {
+  --card-bg: var(--color-neutral-800);
+  --card-border: transparent;
+  --card-shadow: none;
+}
